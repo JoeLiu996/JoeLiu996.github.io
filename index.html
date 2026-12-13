@@ -34,15 +34,18 @@
     ]
   }
   </script>
-  <meta name="theme-color" content="#0b0b0c">
+  <meta name="theme-color" content="#0b0b0d">
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap">
   <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
-  <div class="canvas">
   <header class="topbar">
-    <nav class="shell nav" aria-label="Primary">
-      <a class="brand" href="#about">Nazhou Liu</a>
+    <nav class="container nav" aria-label="Primary">
+      <a class="brand" href="#about"><span class="brand-mark" aria-hidden="true"></span>Nazhou Liu</a>
 
       <div class="nav-links">
         <a href="#news">News</a>
@@ -51,8 +54,9 @@
         <a href="#skills">Skills</a>
         <a href="#service">Service</a>
         <a href="#misc">Miscellaneous</a>
-        <a href="assets/files/Nazhou_Liu_CV.pdf" target="_blank" rel="noopener">CV</a>
       </div>
+
+      <a class="btn btn-sm btn-primary" href="assets/files/Nazhou_Liu_CV.pdf" target="_blank" rel="noopener">CV</a>
 
       <details class="nav-menu">
         <summary aria-label="Menu">
@@ -65,241 +69,317 @@
           <a href="#skills">Skills</a>
           <a href="#service">Service</a>
           <a href="#misc">Miscellaneous</a>
-          <a href="assets/files/Nazhou_Liu_CV.pdf" target="_blank" rel="noopener">CV</a>
         </div>
       </details>
     </nav>
   </header>
 
-  <main class="shell">
+  <main>
+    <!-- ===== About ===== -->
     <section id="about" class="hero">
-      <img class="portrait" src="assets/images/profile.jpg" alt="Nazhou Liu" width="800" height="1000">
+      <canvas class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-inner">
+        <figure class="portrait">
+          <img src="assets/images/profile.jpg" alt="Nazhou Liu" width="800" height="1000">
+        </figure>
 
-      <div class="hero-text">
-        <h1>Nazhou <span class="surname">Liu</span> <span class="alt">(Joe)</span> <span class="zh" lang="zh-Hans">刘纳州</span></h1>
+        <div class="hero-text">
+          <p class="eyebrow eyebrow-live">Researcher · Prentis AI</p>
 
-        <p class="lead">
-          I am a Researcher at Prentis AI, working on <strong>LLM post-training</strong>,
-          <strong>reinforcement learning for reasoning</strong>, and <strong>long-horizon autonomous research agents</strong>.
-          My research focuses on building long-horizon agents from first principles: understanding how and why they fail,
-          developing more efficient algorithms for training them, and ultimately creating truly intelligent agents
-          capable of self-improvement.
-        </p>
-        <p>
-          Previously I was an AI Algorithm Engineer at <a href="https://hpc-ai.com/" target="_blank" rel="noopener">HPC-AI Tech</a>,
-          working on RL algorithms and post-training infrastructure. I received my bachelor's degree from
-          <a href="https://www.ntu.edu.sg/" target="_blank" rel="noopener">Nanyang Technological University</a>,
-          where I was an NTU President Research Scholar. During my undergraduate studies, I was fortunate to work with
-          <a href="https://dr.ntu.edu.sg/entities/person/Teh-Kah-Chan" target="_blank" rel="noopener">Prof. Teh Kah Chan</a> and
-          <a href="https://blogs.ntu.edu.sg/chau-yuen/" target="_blank" rel="noopener">Prof. Chau Yuen</a>.
-        </p>
+          <h1>Nazhou Liu <span class="alt">(Joe)</span> <span class="zh" lang="zh-Hans">刘纳州</span></h1>
 
-        <!-- Icons: Lucide (mail, file-text; ISC) and Simple Icons (brands, CC0) -->
-        <ul class="links">
-          <li>
-            <a href="mailto:josephthehim@gmail.com" aria-label="Email" title="Email">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            </a>
-          </li>
-          <li>
-            <a href="https://github.com/JoeLiu996" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-            </a>
-          </li>
-          <li>
-            <a href="https://scholar.google.com/citations?user=hhBb6XEAAAAJ" target="_blank" rel="noopener" aria-label="Google Scholar" title="Google Scholar">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>
-            </a>
-          </li>
-          <li>
-            <a href="https://www.linkedin.com/in/nazhou-joe-liu-8b9b66220" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            </a>
-          </li>
-          <li>
-            <a href="assets/files/Nazhou_Liu_CV.pdf" target="_blank" rel="noopener" aria-label="CV" title="CV">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
-            </a>
-          </li>
+          <p class="lead">
+            I am a Researcher at Prentis AI, working on <strong>LLM post-training</strong>,
+            <strong>reinforcement learning for reasoning</strong>, and <strong>long-horizon autonomous research agents</strong>.
+            My research focuses on building long-horizon agents from first principles: understanding how and why they fail,
+            developing more efficient algorithms for training them, and ultimately creating truly intelligent agents
+            capable of self-improvement.
+          </p>
+          <p class="more">
+            Previously I was an AI Algorithm Engineer at <a href="https://hpc-ai.com/" target="_blank" rel="noopener">HPC-AI Tech</a>,
+            working on RL algorithms and post-training infrastructure. I received my bachelor's degree from
+            <a href="https://www.ntu.edu.sg/" target="_blank" rel="noopener">Nanyang Technological University</a>,
+            where I was an NTU President Research Scholar. During my undergraduate studies, I was fortunate to work with
+            <a href="https://dr.ntu.edu.sg/entities/person/Teh-Kah-Chan" target="_blank" rel="noopener">Prof. Teh Kah Chan</a> and
+            <a href="https://blogs.ntu.edu.sg/chau-yuen/" target="_blank" rel="noopener">Prof. Chau Yuen</a>.
+          </p>
+
+          <!-- Icons: Lucide (mail, file-text; ISC) and Simple Icons (brands, CC0) -->
+          <ul class="links">
+            <li>
+              <a class="btn" href="mailto:josephthehim@gmail.com">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                Email
+              </a>
+            </li>
+            <li>
+              <a class="btn" href="https://github.com/JoeLiu996" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                GitHub
+              </a>
+            </li>
+            <li>
+              <a class="btn" href="https://scholar.google.com/citations?user=hhBb6XEAAAAJ" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg>
+                Scholar
+              </a>
+            </li>
+            <li>
+              <a class="btn" href="https://www.linkedin.com/in/nazhou-joe-liu-8b9b66220" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                LinkedIn
+              </a>
+            </li>
+            <li>
+              <a class="btn" href="assets/files/Nazhou_Liu_CV.pdf" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+                CV
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== News ===== -->
+    <section id="news" class="section">
+      <div class="container section-grid">
+        <header class="section-head"><h2>News</h2></header>
+        <ul class="news">
+          <li><time datetime="2026-10">Oct 2026</time><p><a href="#publications">AutoResearchEval</a> accepted to the IAB Workshop @ NeurIPS 2026.</p></li>
+          <li><time datetime="2026-10">Oct 2026</time><p><a href="#publications">MatHarness</a> accepted to the AI4Mat Workshop @ NeurIPS 2026.</p></li>
+          <li><time datetime="2026-08">Aug 2026</time><p>Released <a href="https://arxiv.org/abs/2608.14905" target="_blank" rel="noopener">AutoResearchEval</a>: 800 agent trajectories and a 45-pattern failure taxonomy for AutoResearch agents.</p></li>
+          <li><time datetime="2025-03">Mar 2025</time><p>Released <a href="https://arxiv.org/abs/2503.15952" target="_blank" rel="noopener">AGPO</a>, an adaptive alternative to GRPO for stable and token-efficient reasoning RL.</p></li>
         </ul>
       </div>
     </section>
 
-    <section id="news" class="section">
-      <h2>News</h2>
-      <ul class="news">
-        <li><time>Oct 2026</time><p><a href="#publications">AutoResearchEval</a> accepted to the IAB Workshop @ NeurIPS 2026.</p></li>
-        <li><time>Oct 2026</time><p><a href="#publications">MatHarness</a> accepted to the AI4Mat Workshop @ NeurIPS 2026.</p></li>
-        <li><time>Aug 2026</time><p>Released <a href="https://arxiv.org/abs/2608.14905" target="_blank" rel="noopener">AutoResearchEval</a>: 800 agent trajectories and a 45-pattern failure taxonomy for AutoResearch agents.</p></li>
-        <li><time>Mar 2025</time><p>Released <a href="https://arxiv.org/abs/2503.15952" target="_blank" rel="noopener">AGPO</a>, an adaptive alternative to GRPO for stable and token-efficient reasoning RL.</p></li>
-      </ul>
-    </section>
-
+    <!-- ===== Publications ===== -->
     <section id="publications" class="section">
-      <h2>Publications</h2>
-      <div class="rows">
-        <article class="row pub">
-          <a class="pub-image" href="https://arxiv.org/abs/2608.14905" target="_blank" rel="noopener" aria-label="Read the AutoResearchEval paper">
-            <img src="assets/images/autoresearcheval.png" alt="AutoResearchEval overview: task construction, agent trajectories and agent-as-a-judge annotation" width="917" height="792" loading="lazy">
-          </a>
-          <div class="pub-copy">
-            <p class="kicker">IAB Workshop @ NeurIPS 2026 · Under review at ACL 2027</p>
-            <h3><a href="https://arxiv.org/abs/2608.14905" target="_blank" rel="noopener">AutoResearchEval</a></h3>
-            <p class="pub-title">How Do Agents Fail on AutoResearch: End-to-End Diagnostic Evaluation on 100 Real-World Frontier Research Tasks</p>
-            <p class="authors"><b>Nazhou Liu*</b>, Y. Fei*, X. Yu*, S. Chen, L. Li, R. Thapa, M. Ciobanu, N. P. Singh, Q. Mao, R. Das</p>
-            <p>800 agent trajectories with artifact-aware, process-level failure annotations over a 100-task, 7-domain research suite, organized by ARFT — a taxonomy of 45 failure patterns for autonomous research agents.</p>
-            <p class="pub-links">
-              <a href="https://arxiv.org/abs/2608.14905" target="_blank" rel="noopener">Paper</a>
-              <a href="https://github.com/PrentisAI/AutoResearchEval" target="_blank" rel="noopener">Code</a>
-              <a href="https://huggingface.co/datasets/PrentisAI/AutoResearchEval" target="_blank" rel="noopener">Data</a>
-            </p>
-          </div>
-        </article>
+      <div class="container section-grid">
+        <header class="section-head"><h2>Publications</h2></header>
+        <div>
+          <div class="pubs">
+            <article class="pub">
+              <a class="pub-figure" href="https://arxiv.org/abs/2608.14905" target="_blank" rel="noopener" aria-label="Read the AutoResearchEval paper">
+                <img src="assets/images/autoresearcheval.png" alt="AutoResearchEval overview: task construction, agent trajectories and agent-as-a-judge annotation" width="917" height="792" loading="lazy">
+              </a>
+              <div class="pub-copy">
+                <ul class="badges">
+                  <li class="badge badge-accent">IAB Workshop @ NeurIPS 2026</li>
+                  <li class="badge">Under review at ACL 2027</li>
+                </ul>
+                <h3><a href="https://arxiv.org/abs/2608.14905" target="_blank" rel="noopener">AutoResearchEval</a></h3>
+                <p class="pub-title">How Do Agents Fail on AutoResearch: End-to-End Diagnostic Evaluation on 100 Real-World Frontier Research Tasks</p>
+                <p class="authors"><b>Nazhou Liu*</b>, Y. Fei*, X. Yu*, S. Chen, L. Li, R. Thapa, M. Ciobanu, N. P. Singh, Q. Mao, R. Das</p>
+                <p class="pub-desc">800 agent trajectories with artifact-aware, process-level failure annotations over a 100-task, 7-domain research suite, organized by ARFT — a taxonomy of 45 failure patterns for autonomous research agents.</p>
+                <p class="pub-links">
+                  <a class="btn btn-sm btn-ext" href="https://arxiv.org/abs/2608.14905" target="_blank" rel="noopener">Paper</a>
+                  <a class="btn btn-sm btn-ext" href="https://github.com/PrentisAI/AutoResearchEval" target="_blank" rel="noopener">Code</a>
+                  <a class="btn btn-sm btn-ext" href="https://huggingface.co/datasets/PrentisAI/AutoResearchEval" target="_blank" rel="noopener">Data</a>
+                </p>
+              </div>
+            </article>
 
-        <article class="row pub">
-          <a class="pub-image" href="https://arxiv.org/abs/2503.15952" target="_blank" rel="noopener" aria-label="Read the AGPO paper">
-            <img src="assets/images/agpo.png" alt="Actor entropy of GRPO vs. AGPO during RL training on Qwen2.5-7B" width="1400" height="735" loading="lazy">
-          </a>
-          <div class="pub-copy">
-            <p class="kicker">arXiv 2025</p>
-            <h3><a href="https://arxiv.org/abs/2503.15952" target="_blank" rel="noopener">AGPO</a></h3>
-            <p class="pub-title">Adaptive Group Policy Optimization: Towards Stable Training and Token-Efficient Reasoning</p>
-            <p class="authors">C. Li, <b>Nazhou Liu</b>, K. Yang</p>
-            <p>A GRPO replacement that keeps policy entropy stable during RL training and reaches better accuracy with fewer chain-of-thought tokens at inference.</p>
-            <p class="pub-links"><a href="https://arxiv.org/abs/2503.15952" target="_blank" rel="noopener">Paper</a></p>
-          </div>
-        </article>
+            <article class="pub">
+              <a class="pub-figure" href="https://arxiv.org/abs/2503.15952" target="_blank" rel="noopener" aria-label="Read the AGPO paper">
+                <img src="assets/images/agpo.png" alt="Actor entropy of GRPO vs. AGPO during RL training on Qwen2.5-7B" width="1400" height="735" loading="lazy">
+              </a>
+              <div class="pub-copy">
+                <ul class="badges">
+                  <li class="badge">arXiv 2025</li>
+                </ul>
+                <h3><a href="https://arxiv.org/abs/2503.15952" target="_blank" rel="noopener">AGPO</a></h3>
+                <p class="pub-title">Adaptive Group Policy Optimization: Towards Stable Training and Token-Efficient Reasoning</p>
+                <p class="authors">C. Li, <b>Nazhou Liu</b>, K. Yang</p>
+                <p class="pub-desc">A GRPO replacement that keeps policy entropy stable during RL training and reaches better accuracy with fewer chain-of-thought tokens at inference.</p>
+                <p class="pub-links">
+                  <a class="btn btn-sm btn-ext" href="https://arxiv.org/abs/2503.15952" target="_blank" rel="noopener">Paper</a>
+                </p>
+              </div>
+            </article>
 
-        <article class="row pub">
-          <div class="pub-image">
-            <img src="assets/images/matharness.png" alt="MatHarness ideation-to-paper cycle: multi-agent roundtable, experiment planning, execution, analysis and writing under just-in-time auditing" width="1212" height="376" loading="lazy">
-          </div>
-          <div class="pub-copy">
-            <p class="kicker">AI4Mat Workshop @ NeurIPS 2026</p>
-            <h3>MatHarness</h3>
-            <p class="pub-title">Towards Long-Horizon Open-ended AutoResearch for Computational Materials Science</p>
-            <p class="authors">Y. Fei, L. Li, S. Chen, <b>Nazhou Liu</b>, X. Yu, M. Ciobanu, N. P. Singh, Q. Mao, R. Das</p>
-            <p>An end-to-end AI researcher agent from ideation to manuscript, validated on a multi-week autonomous campaign in computational chemistry.</p>
-          </div>
-        </article>
+            <article class="pub">
+              <div class="pub-figure">
+                <img src="assets/images/matharness.png" alt="MatHarness ideation-to-paper cycle: multi-agent roundtable, experiment planning, execution, analysis and writing under just-in-time auditing" width="1212" height="376" loading="lazy">
+              </div>
+              <div class="pub-copy">
+                <ul class="badges">
+                  <li class="badge badge-accent">AI4Mat Workshop @ NeurIPS 2026</li>
+                </ul>
+                <h3>MatHarness</h3>
+                <p class="pub-title">Towards Long-Horizon Open-ended AutoResearch for Computational Materials Science</p>
+                <p class="authors">Y. Fei, L. Li, S. Chen, <b>Nazhou Liu</b>, X. Yu, M. Ciobanu, N. P. Singh, Q. Mao, R. Das</p>
+                <p class="pub-desc">An end-to-end AI researcher agent from ideation to manuscript, validated on a multi-week autonomous campaign in computational chemistry.</p>
+              </div>
+            </article>
 
-        <article class="row pub">
-          <a class="pub-image" href="https://arxiv.org/abs/2608.16645" target="_blank" rel="noopener" aria-label="Read the Reconstruction paper">
-            <img src="assets/images/reconstruction.svg" alt="Match rate of best single model vs. multi-agent across six domains" width="777" height="336" loading="lazy">
-          </a>
-          <div class="pub-copy">
-            <p class="kicker">arXiv 2026</p>
-            <h3><a href="https://arxiv.org/abs/2608.16645" target="_blank" rel="noopener">Reconstruction</a></h3>
-            <p class="pub-title">A Blind Benchmark for Recovering Research Ideas from Pre-Publication Bibliographies</p>
-            <p class="authors">S. Chen, Y. Fei, <b>Nazhou Liu</b>, X. Yu, L. Li, R. Thapa, M. Ciobanu, Q. Mao, R. Das</p>
-            <p>A blind benchmark that asks models to recover a paper's research idea from only its pre-publication bibliography. Across 643 papers in six domains, a multi-agent pipeline with cross-model review lifts Match rates about 2.4&times; over the best single model.</p>
-            <p class="pub-links"><a href="https://arxiv.org/abs/2608.16645" target="_blank" rel="noopener">Paper</a></p>
+            <article class="pub">
+              <a class="pub-figure" href="https://arxiv.org/abs/2608.16645" target="_blank" rel="noopener" aria-label="Read the Reconstruction paper">
+                <img src="assets/images/reconstruction.svg" alt="Match rate of best single model vs. multi-agent across six domains" width="777" height="336" loading="lazy">
+              </a>
+              <div class="pub-copy">
+                <ul class="badges">
+                  <li class="badge">arXiv 2026</li>
+                </ul>
+                <h3><a href="https://arxiv.org/abs/2608.16645" target="_blank" rel="noopener">Reconstruction</a></h3>
+                <p class="pub-title">A Blind Benchmark for Recovering Research Ideas from Pre-Publication Bibliographies</p>
+                <p class="authors">S. Chen, Y. Fei, <b>Nazhou Liu</b>, X. Yu, L. Li, R. Thapa, M. Ciobanu, Q. Mao, R. Das</p>
+                <p class="pub-desc">A blind benchmark that asks models to recover a paper's research idea from only its pre-publication bibliography. Across 643 papers in six domains, a multi-agent pipeline with cross-model review lifts Match rates about 2.4&times; over the best single model.</p>
+                <p class="pub-links">
+                  <a class="btn btn-sm btn-ext" href="https://arxiv.org/abs/2608.16645" target="_blank" rel="noopener">Paper</a>
+                </p>
+              </div>
+            </article>
           </div>
-        </article>
+          <p class="note">* equal contribution</p>
+        </div>
       </div>
-      <p class="note">* equal contribution</p>
     </section>
 
+    <!-- ===== Experience ===== -->
     <section id="experience" class="section">
-      <h2>Experience</h2>
-      <div class="rows">
-        <div class="row split exp">
-          <a class="logo" href="https://www.prentis.ai/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/images/logos/prentis.svg" alt="Prentis AI logo" width="44" height="44" loading="lazy"></a>
-          <div class="exp-body">
-            <h3>Prentis AI</h3>
-            <p class="sub">Researcher · Shanghai</p>
-            <p>Building and evaluating long-horizon AI researcher agents (AutoResearchEval, ARFT, MatHarness).</p>
-          </div>
-          <time>Apr 2026 – Present</time>
-        </div>
-        <div class="row split exp">
-          <a class="logo" href="https://hpc-ai.com/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/images/logos/hpcai.png" alt="HPC-AI Tech logo" width="44" height="44" loading="lazy"></a>
-          <div class="exp-body">
-            <h3>HPC-AI Tech</h3>
-            <p class="sub">AI Algorithm Engineer · Singapore &amp; Shanghai</p>
-            <p>Post-training-as-a-service SDK with a co-located FSDP + vLLM RL system; RL for reasoning LLMs (Colossal-R1, AGPO).</p>
-          </div>
-          <time>Feb 2025 – Apr 2026</time>
-        </div>
-        <div class="row split exp">
-          <a class="logo" href="https://hpc-ai.com/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/images/logos/hpcai.png" alt="HPC-AI Tech logo" width="44" height="44" loading="lazy"></a>
-          <div class="exp-body">
-            <h3>HPC-AI Tech</h3>
-            <p class="sub">AI Algorithm Engineer Intern · Singapore</p>
-            <p>Multimodal RAG and document QA in <a href="https://github.com/hpcaitech/ColossalAI" target="_blank" rel="noopener">Colossal-AI</a>.</p>
-          </div>
-          <time>May 2024 – Nov 2024</time>
-        </div>
-        <div class="row split exp">
-          <a class="logo" href="https://www.cpf.gov.sg/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/images/logos/cpf.png" alt="Central Provident Fund Board logo" width="44" height="44" loading="lazy"></a>
-          <div class="exp-body">
-            <h3>Central Provident Fund Board</h3>
-            <p class="sub">AI Engineer Intern · Singapore</p>
-            <p>RAG system and ReAct agent to assist customer service staff.</p>
-          </div>
-          <time>May 2023 – Aug 2023</time>
-        </div>
+      <div class="container section-grid">
+        <header class="section-head"><h2>Experience</h2></header>
+        <ol class="timeline">
+          <li class="exp">
+            <a class="logo" href="https://www.prentis.ai/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/images/logos/prentis.svg" alt="Prentis AI logo" width="40" height="40" loading="lazy"></a>
+            <div class="exp-body">
+              <h3>Prentis AI</h3>
+              <p class="sub">Researcher · Shanghai</p>
+              <p>Building and evaluating long-horizon AI researcher agents (AutoResearchEval, ARFT, MatHarness).</p>
+            </div>
+            <time>Apr 2026 – <span class="now">Present</span></time>
+          </li>
+          <li class="exp">
+            <a class="logo" href="https://hpc-ai.com/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/images/logos/hpcai.png" alt="HPC-AI Tech logo" width="40" height="40" loading="lazy"></a>
+            <div class="exp-body">
+              <h3>HPC-AI Tech</h3>
+              <p class="sub">AI Algorithm Engineer · Singapore &amp; Shanghai</p>
+              <p>Post-training-as-a-service SDK with a co-located FSDP + vLLM RL system; RL for reasoning LLMs (Colossal-R1, AGPO).</p>
+            </div>
+            <time>Feb 2025 – Apr 2026</time>
+          </li>
+          <li class="exp">
+            <a class="logo" href="https://hpc-ai.com/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/images/logos/hpcai.png" alt="HPC-AI Tech logo" width="40" height="40" loading="lazy"></a>
+            <div class="exp-body">
+              <h3>HPC-AI Tech</h3>
+              <p class="sub">AI Algorithm Engineer Intern · Singapore</p>
+              <p>Multimodal RAG and document QA in <a href="https://github.com/hpcaitech/ColossalAI" target="_blank" rel="noopener">Colossal-AI</a>.</p>
+            </div>
+            <time>May 2024 – Nov 2024</time>
+          </li>
+          <li class="exp">
+            <a class="logo" href="https://www.cpf.gov.sg/" target="_blank" rel="noopener" tabindex="-1"><img src="assets/images/logos/cpf.png" alt="Central Provident Fund Board logo" width="40" height="40" loading="lazy"></a>
+            <div class="exp-body">
+              <h3>Central Provident Fund Board</h3>
+              <p class="sub">AI Engineer Intern · Singapore</p>
+              <p>RAG system and ReAct agent to assist customer service staff.</p>
+            </div>
+            <time>May 2023 – Aug 2023</time>
+          </li>
+        </ol>
       </div>
     </section>
 
+    <!-- ===== Skills ===== -->
     <section id="skills" class="section">
-      <h2>Skills</h2>
-      <div class="rows">
-        <div class="row">
-          <h3>LLM Post-Training</h3>
-          <p>SFT, RLHF, DPO, RLVR and on-policy distillation, with LoRA and full-parameter distributed training.</p>
-        </div>
-        <div class="row">
-          <h3>Agents</h3>
-          <p>ReAct, AutoResearch and long-horizon agents; harness design and failure analysis.</p>
-        </div>
-        <div class="row">
-          <h3>Infrastructure</h3>
-          <p>verl, slime, vLLM, SGLang, PyTorch FSDP/DDP, DeepSpeed.</p>
-        </div>
-        <div class="row">
-          <h3>Languages</h3>
-          <p>English, Mandarin Chinese.</p>
+      <div class="container section-grid">
+        <header class="section-head"><h2>Skills</h2></header>
+        <div class="defs">
+          <div class="def">
+            <h3>LLM Post-Training</h3>
+            <p>SFT, RLHF, DPO, RLVR and on-policy distillation, with LoRA and full-parameter distributed training.</p>
+          </div>
+          <div class="def">
+            <h3>Agents</h3>
+            <p>ReAct, AutoResearch and long-horizon agents; harness design and failure analysis.</p>
+          </div>
+          <div class="def">
+            <h3>Infrastructure</h3>
+            <p>verl, slime, vLLM, SGLang, PyTorch FSDP/DDP, DeepSpeed.</p>
+          </div>
+          <div class="def">
+            <h3>Languages</h3>
+            <p>English, Mandarin Chinese.</p>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- ===== Service ===== -->
     <section id="service" class="section">
-      <h2>Service</h2>
-      <div class="rows">
-        <div class="row">
-          <h3>Reviewer</h3>
-          <p>Interpreting Agent Behavior (IAB) Workshop @ NeurIPS 2026.</p>
+      <div class="container section-grid">
+        <header class="section-head"><h2>Service</h2></header>
+        <div class="defs">
+          <div class="def">
+            <h3>Reviewer</h3>
+            <p>Interpreting Agent Behavior (IAB) Workshop @ NeurIPS 2026.</p>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- ===== Miscellaneous ===== -->
     <section id="misc" class="section">
-      <h2>Miscellaneous</h2>
-      <div class="rows">
-        <div class="row">
-          <h3>Interests</h3>
-          <p>I'm passionate about reading 📚, swimming 🏊, and fashion 🧥.</p>
-        </div>
-        <div class="row">
-          <h3>Music</h3>
-          <p>I really enjoy music (yes, really) and have passed Grade 10 in drum kit, the highest level of China's graded music exams.
-            My favourite artist is Ye (fka Kanye West): two of his concerts attended, and counting.</p>
+      <div class="container section-grid">
+        <header class="section-head"><h2>Miscellaneous</h2></header>
+        <div class="defs">
+          <div class="def">
+            <h3>Interests</h3>
+            <p>I'm passionate about reading 📚, swimming 🏊, and fashion 🧥.</p>
+          </div>
+          <div class="def">
+            <h3>Music</h3>
+            <p>I really enjoy music (yes, really) and have passed Grade 10 in drum kit, the highest level of China's graded music exams.
+              My favourite artist is Ye (fka Kanye West): two of his concerts attended, and counting.</p>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <div class="shell">&copy; 2026 Nazhou Liu</div>
+    <div class="container">
+      <span>&copy; 2026 Nazhou Liu</span>
+      <a href="#about">Back to top &uarr;</a>
+    </div>
   </footer>
 
-  </div>
-
   <script>
-    document.querySelectorAll(".nav-menu-panel a").forEach((a) =>
-      a.addEventListener("click", () => a.closest("details").removeAttribute("open"))
-    );
+    (() => {
+      // Close the mobile menu after picking a section
+      document.querySelectorAll(".nav-menu-panel a").forEach((a) =>
+        a.addEventListener("click", () => a.closest("details").removeAttribute("open"))
+      );
+
+      if (!("IntersectionObserver" in window)) return;
+
+      // Scroll reveal, staggered within each list
+      const items = document.querySelectorAll(".section-head, .news li, .pub, .exp, .def, .note");
+      items.forEach((el) => {
+        el.classList.add("reveal");
+        el.style.setProperty("--i", Math.min([...el.parentElement.children].indexOf(el), 5));
+      });
+      const revealer = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) { e.target.classList.add("is-in"); revealer.unobserve(e.target); }
+        });
+      }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+      items.forEach((el) => revealer.observe(el));
+
+      // Mark the section in view in the top bar
+      const links = new Map([...document.querySelectorAll(".nav-links a")].map((a) => [a.hash.slice(1), a]));
+      const spy = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          links.forEach((a) => a.classList.remove("is-active"));
+          links.get(e.target.id)?.classList.add("is-active");
+        });
+      }, { rootMargin: "-45% 0px -50% 0px" });
+      document.querySelectorAll("main > section").forEach((s) => spy.observe(s));
+    })();
   </script>
+  <script src="assets/js/hero.js" defer></script>
 </body>
 </html>

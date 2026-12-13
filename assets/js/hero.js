@@ -18,7 +18,7 @@
   const ink = (a) => `rgba(247,247,248,${cl(a).toFixed(3)})`;
 
   let W = 0, H = 0, small = false, clock = 0;
-  const geo = { textRight: 0, linksBottom: 0, nameBottom: 0 }; // measured from the hero's layout
+  const geo = { textRight: 0, linksBottom: 0, nameBottom: 0, pL: 0, pT: 0, pB: 0 }; // measured from the hero's layout
   const ptr = { x: 0, y: 0, on: false };
 
   const poly = (a, col, w) => {
@@ -228,11 +228,14 @@
         ctx.fillStyle = ink(0.7);
         ctx.fillRect(hx - 2, ey - 2, 4, 4);
         if (!small) {
+          // A label that would sit behind the portrait moves to its left edge
+          const at = (y) => (flip && geo.pB && y > geo.pT - 4 && y < geo.pB + 14 ? Math.min(lx, geo.pL - 10) : lx);
+          const ry = above ? hy + 20 : hy - 12, ty = above ? ey - 12 : ey + 20;
           ctx.textAlign = flip ? "right" : "left";
           ctx.fillStyle = gold(0.75);
-          ctx.fillText(`reward ${sm[idx].toFixed(2)}`, lx, above ? hy + 20 : hy - 12);
+          ctx.fillText(`reward ${sm[idx].toFixed(2)}`, at(ry), ry);
           ctx.fillStyle = ink(0.45);
-          ctx.fillText(`entropy ${ent[idx].toFixed(2)}`, lx, above ? ey - 12 : ey + 20);
+          ctx.fillText(`entropy ${ent[idx].toFixed(2)}`, at(ty), ty);
         }
 
         ctx.globalAlpha = 1;
@@ -291,6 +294,8 @@
     geo.textRight = tr || W * 0.55;
     geo.linksBottom = links ? links.getBoundingClientRect().bottom - r.top : H * 0.86;
     geo.nameBottom = name ? name.getBoundingClientRect().bottom - r.top : H * 0.3;
+    const pr = hero.querySelector(".portrait")?.getBoundingClientRect();
+    Object.assign(geo, pr ? { pL: pr.left - r.left, pT: pr.top - r.top, pB: pr.bottom - r.top } : { pL: 0, pT: 0, pB: 0 });
     cv.width = Math.round(W * dpr);
     cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
